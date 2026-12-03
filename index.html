@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="단어를 펼쳐 만나는 서울의 기록과 목소리.">
+  <title>서울의 기록과 목소리</title>
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preload" href="assets/fonts/STIXTwoText.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="quotes.js"></script>
+  <script defer src="palette.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="classification.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="archive" aria-label="서울기록원, 단어로 만나는 기록">
+    <div id="intro">
+      <img class="archive-logo" src="assets/seoul-archives-logo.svg" alt="서울기록원" draggable="false">
+      <div class="intro-copy" id="intro-copy">
+        <p>서울기록원의 『2018년 서울시 주요 시정정보 기록화 사업 아카이빙 북, A와 a』에서 단어와 문장을 골라 구성한 웹사이트입니다.</p>
+        <p>단어를 클릭하면 관련 문장이 무작위로 나타납니다. 같은 단어를 다시 클릭하면 또 다른 문장을 만날 수 있습니다.</p>
+      </div>
+    </div>
+    <section id="classification" aria-label="자료 안내">
+      <div class="classification-inner" id="classification-inner">
+        <div class="index-tabs">
+          <button class="index-toggle mobile-only" id="overview-toggle" type="button" aria-expanded="false" aria-controls="overview-body" aria-label="개요 열기"><span class="index-tab-label">개요</span></button>
+          <button class="index-toggle is-active" id="classification-toggle" type="button" aria-expanded="false" aria-controls="classification-body" aria-label="분류 열기"><span class="index-tab-label">분류</span></button>
+          <button class="index-toggle" id="source-toggle" type="button" aria-expanded="false" aria-controls="source-body" aria-label="출처 열기"><span class="index-tab-label">출처</span></button>
+        </div>
+        <div class="index-body mobile-only" id="overview-body" inert aria-hidden="true">
+          <p>서울기록원의 『2018년 서울시 주요 시정정보 기록화 사업 아카이빙 북, A와 a』에서 단어와 문장을 골라 구성한 웹사이트입니다.</p>
+          <p class="overview-instructions">단어를 클릭하면 관련 문장이 무작위로 나타납니다. 같은 단어를 다시 클릭하면 또 다른 문장을 만날 수 있습니다.</p>
+        </div>
+        <div class="index-body is-active" id="classification-body" inert>
+          <p>기록의 고민과 실천을 바탕으로 12개의 단어를 네 범주로 나누었습니다. 문장은 단어의 포함 여부뿐 아니라 발언의 의미와 맥락을 고려해 연결했습니다. 하나의 문장은 여러 단어와 연결될 수 있습니다.</p>
+          <table class="classification-table">
+            <caption class="sr-only">분류별 단어</caption>
+            <tbody id="classification-groups"></tbody>
+          </table>
+        </div>
+        <div class="index-body" id="source-body" inert aria-hidden="true">
+          <p>아래 서울기록원 페이지에서 자료 소개와 원문 PDF를 확인할 수 있습니다.</p>
+          <p class="source-link"><a href="https://archives.seoul.go.kr/post/452" target="_blank" rel="noopener noreferrer">자료 소개와 PDF 보기<span class="sr-only"> (새 탭)</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  <button id="reset" type="button" aria-label="처음 화면으로 돌아가기" hidden>처음으로</button>
+</body>
+</html>
