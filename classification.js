@@ -11,6 +11,8 @@ window.createArchiveClassification = function({topics,mobile}){
   let open=false;
   let active=mobile.matches?0:1;
   let geometryKey=null;
+  let swipe=null;
+  let suppressClickUntil=0;
 
   const categories=new Map();
   topics.forEach(topic=>{
@@ -40,6 +42,7 @@ window.createArchiveClassification = function({topics,mobile}){
   }
 
   function setOpen(next,{restoreFocus=true}={}){
+    swipe=null;
     sheet.classList.add('is-animating');
     open=Boolean(next);sync();
     if(!open && restoreFocus)tabs[active].button.focus({preventScroll:true});
@@ -48,7 +51,46 @@ window.createArchiveClassification = function({topics,mobile}){
     const next=!open || active!==i;
     active=i;setOpen(next);
   }));
+  // Keep vertical scrolling native; only a deliberate left swipe closes the sheet.
+  sheet.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary){swipe=null;return;}
+    if(!mobile.matches || !open || !['touch','pen'].includes(event.pointerType))return;
+    swipe={id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
+  });
+  sheet.addEventListener('pointermove',event=>{
+    if(!swipe || event.pointerId!==swipe.id)return;
+    const dx=event.clientX-swipe.x,dy=event.clientY-swipe.y;
+    if(!swipe.horizontal){
+      if(Math.abs(dy)>10 && Math.abs(dy)>=Math.abs(dx)){swipe=null;return;}
+      if(Math.abs(dx)<=10 || Math.abs(dx)<Math.abs(dy)*1.5)return;
+      swipe.horizontal=true;
+      sheet.setPointerCapture(event.pointerId);
+    }
+    suppressClickUntil=performance.now()+500;
+  });
+  sheet.addEventListener('pointerup',event=>{
+    if(!swipe || event.pointerId!==swipe.id)return;
+    const gesture=swipe;
+    swipe=null;
+    if(!gesture.horizontal)return;
+    suppressClickUntil=performance.now()+500;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+    if(mobile.matches && open && dx<=-48 && Math.abs(dx)>Math.abs(dy)*1.5){
+      setOpen(false,{restoreFocus:tabs[active].body.contains(document.activeElement)});
+    }
+  });
+  for(const type of ['pointercancel','lostpointercapture']){
+    sheet.addEventListener(type,event=>{
+      if(swipe && event.pointerId===swipe.id)swipe=null;
+    });
+  }
+  sheet.addEventListener('click',event=>{
+    if(event.detail!==0 && performance.now()<suppressClickUntil){
+      event.preventDefault();event.stopPropagation();
+    }
+  },true);
   mobile.addEventListener('change',()=>{
+    swipe=null;
     // Responsive relocation must never inherit a running opening spring.
     sheet.classList.remove('is-animating');
     const focusWasOverview=document.activeElement===tabs[0].button;

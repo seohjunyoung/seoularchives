@@ -78,7 +78,7 @@
     const blank=Math.max(0,frames[0]?(vertical?frames[0].y:frames[0].x):0);
     const initialBlank=(vertical?viewport.height:viewport.width)-rail*topics.length;
     // Keep the text measure stable while the enclosing white area collapses.
-    introCopy.style.width=`${vertical?Math.min(340,Math.max(0,viewport.width-48)):Math.min(600,Math.max(0,initialBlank-228))}px`;
+    introCopy.style.width=`${vertical?Math.min(340,Math.max(0,viewport.width-104)):Math.min(600,Math.max(0,initialBlank-228))}px`;
     const logoOpacity=smooth((blank/Math.max(1,initialBlank)-.15)/.85);
     Object.assign(intro.style,{
       width:`${vertical?viewport.width:blank}px`,
@@ -190,6 +190,7 @@
   }
 
   function select(i){
+    if(mobile.matches && classification.isOpen)classification.close({restoreFocus:false});
     const same=selected===i;
     selected=i;choose(i);updateAccess();fitQuote();
     // Cycling a quote must not cancel a panel's in-flight opening animation.

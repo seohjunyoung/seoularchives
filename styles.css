@@ -41,11 +41,11 @@ button,input { font:inherit; }
   .intro-copy { left:50%; top:calc(max(10px,env(safe-area-inset-top)) + 78px); transform:translateX(-50%); width:calc(100% - 48px); max-width:340px; font-size:15px; }
   .intro-copy p + p { margin-top:12px; }
   .panel { left:0; width:100%; height:auto; }
-  .label-rail { writing-mode:horizontal-tb; transform:translate(-50%,-50%); font-size:clamp(14px,3.7vw,20px); letter-spacing:-.025em; white-space:nowrap; }
+  .label-rail { writing-mode:horizontal-tb; transform:translate(-50%,-50%); font-size:clamp(15px,4.1vw,22px); letter-spacing:-.025em; white-space:nowrap; }
   .label-rail .label-gap { display:inline; inline-size:auto; overflow:visible; vertical-align:baseline; }
   .label-open { display:none; }
   .quote { top:calc(50% + var(--quote-header-space, 0px) / 2); bottom:auto; transform:translateY(-50%); }
-  #reset { left:auto; bottom:auto; right:max(8px,env(safe-area-inset-right)); top:max(0px,env(safe-area-inset-top)); }
+  #reset { left:auto; bottom:auto; right:max(8px,env(safe-area-inset-right)); top:max(0px,env(safe-area-inset-top)); text-decoration:underline; text-underline-offset:4px; }
 
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; } }
@@ -78,18 +78,21 @@ button,input { font:inherit; }
 }
 @media (max-width:700px), (orientation:portrait) {
   :root { --copy-size:15px; }
-  #intro .intro-copy { display:none; }
-  #classification { --tab-size:34px; --index-top:calc(max(10px,env(safe-area-inset-top)) + 78px); top:auto; bottom:calc(100% - var(--intro-blank)); transform:translateX(calc(-100% + var(--tab-size))); }
+  #intro .intro-copy { display:block; left:calc(50% + 15px); width:calc(100% - 104px); font-size:14px; line-height:1.5; }
+  #intro .intro-copy > p:not(.mobile-only) { display:none; }
+  #intro .intro-copy > .mobile-only { margin:0; }
+  #classification { touch-action:pan-y pinch-zoom; --tab-size:30px; --index-top:calc(max(10px,env(safe-area-inset-top)) + 78px); top:auto; bottom:calc(100% - var(--intro-blank)); transform:translateX(calc(-100% + var(--tab-size))); }
   #classification::before { top:0; right:var(--tab-size); bottom:0; left:-4vw; }
   #classification.is-open { transform:translateX(0); }
   .classification-inner { grid-template-columns:minmax(0,1fr) var(--tab-size); grid-template-rows:auto; }
-  .index-tabs { --index-overlap:24px; --tab-length:min(104px,calc((var(--intro-blank) - var(--index-top) + 48px) / 3)); grid-column:2; grid-row:1; justify-self:start; flex-direction:column; width:var(--tab-size); margin:0; }
-  .index-toggle { flex:0 0 var(--tab-length); writing-mode:vertical-rl; text-orientation:upright; width:calc(var(--tab-size) + 1px); height:var(--tab-length); transform:translateX(-1px); min-width:0; min-height:0; margin:0; padding:8px 6px 16px; border-radius:0 14px 0 0; clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 2px) calc(100% - 18px),calc(100% - 6px) calc(100% - 12px),7px calc(100% - 6px),2px calc(100% - 2px),0 100%); font-size:14px; line-height:1.5; letter-spacing:0; white-space:nowrap; }
+  .index-tabs { --index-overlap:24px; --tab-length:min(94px,calc((var(--intro-blank) - var(--index-top) + 48px) / 3)); grid-column:2; grid-row:1; justify-self:start; flex-direction:column; width:var(--tab-size); margin:0; }
+  .index-toggle { flex:0 0 var(--tab-length); writing-mode:vertical-rl; text-orientation:upright; width:calc(var(--tab-size) + 1px); height:var(--tab-length); transform:translateX(-1px); min-width:0; min-height:0; margin:0; padding:8px 6px 16px; border-radius:0 14px 0 0; clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 2px) calc(100% - 18px),calc(100% - 6px) calc(100% - 12px),7px calc(100% - 6px),2px calc(100% - 2px),0 100%); font-size:13px; line-height:1.5; letter-spacing:0; white-space:nowrap; }
   .index-toggle + .index-toggle { margin-top:calc(-1 * var(--index-overlap)); margin-left:0; }
   .index-tab-label { display:inline-block; transform:translateY(2px); }
-  .index-body { grid-column:1; grid-row:1; max-height:max(80px,calc(var(--intro-blank) - var(--index-top))); padding:20px 24px; }
-  .classification-table { margin-top:24px; }
-  .classification-table th { width:55%; padding-right:12px; }
+  .index-body { grid-column:1; grid-row:1; min-width:0; max-height:max(80px,calc(var(--intro-blank) - var(--index-top))); padding:16px 20px; font-size:13px; line-height:1.4; }
+  .classification-table { margin-top:16px; }
+  .classification-table th, .classification-table td { padding:6px 0; }
+  .classification-table th { width:55%; padding-right:10px; }
 }
 @media (max-height:700px) and (orientation:portrait) {
   :root { --copy-size:14px; --copy-leading:1.4; }

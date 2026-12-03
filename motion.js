@@ -12,7 +12,7 @@ window.ARCHIVE_MOTION = (() => {
   function railSize(width,height,vertical){
     const count=window.ARCHIVE_TOPICS.length;
     const length=vertical?height:width;
-    return (9/count)*Math.min(length/10.5,vertical?Math.min(52,Math.max(30,length*.058)):Math.min(64,Math.max(38,length*.04)));
+    return (9/count)*Math.min(length/10.5,vertical?Math.min(57,Math.max(33,length*.064)):Math.min(64,Math.max(38,length*.04)));
   }
   function layout(width,height,vertical,selected){
     const length=vertical?height:width;
