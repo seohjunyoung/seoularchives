@@ -82,7 +82,7 @@ button,input { font:inherit; }
   #intro .intro-copy > p:not(.mobile-only) { display:none; }
   #intro .intro-copy > .mobile-only { margin:0; }
   /* Keep the drawer inside the white area, above the first word. */
-  #classification { touch-action:pan-y pinch-zoom; --index-tab-height:44px; top:auto; bottom:calc(100% - var(--intro-blank) - 1px); height:calc(var(--intro-blank) + 1px); overflow:hidden; pointer-events:none; transform:none; }
+  #classification { touch-action:pan-y pinch-zoom; --index-tab-height:44px; top:auto; bottom:calc(100% - var(--intro-blank)); height:var(--intro-blank); overflow:hidden; pointer-events:none; transform:none; }
   #classification::before { display:none; }
   #classification.is-open { transform:none; }
   #classification.is-word-selected { visibility:hidden; opacity:0; pointer-events:none; }
