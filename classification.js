@@ -1,4 +1,4 @@
-// Mobile uses three left-hand index tabs inside the white intro area.
+// Mobile uses three bottom index tabs inside the white intro area.
 window.createArchiveClassification = function({topics,mobile}){
   const sheet=document.getElementById('classification');
   const inner=document.getElementById('classification-inner');
@@ -13,6 +13,22 @@ window.createArchiveClassification = function({topics,mobile}){
   let geometryKey=null;
   let swipe=null;
   let suppressClickUntil=0;
+  let tabAnimations=[];
+
+  function cancelTabReveal(){
+    tabAnimations.forEach(animation=>animation.cancel());
+    tabAnimations=[];
+  }
+  function revealTabs(){
+    cancelTabReveal();
+    if(!mobile.matches)return;
+    tabAnimations=tabs.map((tab,i)=>tab.button.animate([
+      // Stretch upward from the bottom edge instead of lifting it off the sheet.
+      {transform:'translateY(48px) scaleY(.96)',transformOrigin:'50% 100%',opacity:0,offset:0},
+      {transform:'translateY(0) scaleY(1.1)',transformOrigin:'50% 100%',opacity:1,offset:.72},
+      {transform:'translateY(0) scaleY(1)',transformOrigin:'50% 100%',opacity:1,offset:1}
+    ],{duration:380,delay:i*110,easing:'ease-out',fill:'backwards'}));
+  }
 
   const categories=new Map();
   topics.forEach(topic=>{
@@ -42,6 +58,7 @@ window.createArchiveClassification = function({topics,mobile}){
   }
 
   function setOpen(next,{restoreFocus=true}={}){
+    cancelTabReveal();
     swipe=null;
     sheet.classList.add('is-animating');
     open=Boolean(next);sync();
@@ -90,6 +107,7 @@ window.createArchiveClassification = function({topics,mobile}){
     }
   },true);
   mobile.addEventListener('change',()=>{
+    cancelTabReveal();
     swipe=null;
     // Responsive relocation must never inherit a running opening spring.
     sheet.classList.remove('is-animating');
@@ -100,7 +118,11 @@ window.createArchiveClassification = function({topics,mobile}){
     void sheet.offsetWidth;
   });
 
-  function update({initial,width}){
+  function update({initial,width,selected=-1,returning=false}){
+    const hidden=mobile.matches && (selected>=0 || returning);
+    sheet.classList.toggle('is-word-selected',hidden);
+    sheet.inert=hidden;
+    sheet.setAttribute('aria-hidden',String(hidden));
     // Anchor to the resting layout. Word-panel animation never moves this sheet.
     const key=`${mobile.matches}:${width}:${initial}`;
     if(key===geometryKey)return;
@@ -113,6 +135,8 @@ window.createArchiveClassification = function({topics,mobile}){
   sync();
   return {
     update,
+    revealTabs,
+    cancelTabReveal,
     close:options=>setOpen(false,options),
     get isOpen(){return open;}
   };

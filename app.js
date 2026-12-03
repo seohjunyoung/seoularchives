@@ -11,6 +11,7 @@
   const viewport={width:root.clientWidth,height:root.clientHeight};
   let resizeId=0;
   let selected = -1;
+  let returningToStart = false;
   const last = topics.map(() => -1);
   let frames = [];
   let animationId = 0;
@@ -78,7 +79,7 @@
     const blank=Math.max(0,frames[0]?(vertical?frames[0].y:frames[0].x):0);
     const initialBlank=(vertical?viewport.height:viewport.width)-rail*topics.length;
     // Keep the text measure stable while the enclosing white area collapses.
-    introCopy.style.width=`${vertical?Math.min(340,Math.max(0,viewport.width-104)):Math.min(600,Math.max(0,initialBlank-228))}px`;
+    introCopy.style.width=`${vertical?Math.min(340,Math.max(0,viewport.width-48)):Math.min(600,Math.max(0,initialBlank-228))}px`;
     const logoOpacity=smooth((blank/Math.max(1,initialBlank)-.15)/.85);
     Object.assign(intro.style,{
       width:`${vertical?viewport.width:blank}px`,
@@ -86,7 +87,7 @@
       opacity:String(logoOpacity),
       visibility:logoOpacity>.001?'visible':'hidden'
     });
-    classification.update({initial:initialBlank,width:viewport.width});
+    classification.update({initial:initialBlank,width:viewport.width,selected,returning:returningToStart});
     panels.forEach((p,i)=>{
       const f=frames[i]; if(!f)return;
       const opening=clamp(f.opening);
@@ -118,10 +119,17 @@
     });
   }
 
+  function finishReturn(){
+    if(!returningToStart)return;
+    returningToStart=false;
+    render();
+    if(mobile.matches && !reduced.matches)classification.revealTabs();
+  }
+
   function layout(animate=false){
     const target=targetFrames();
     cancelAnimationFrame(animationId);
-    if(!animate || reduced.matches || !frames.length){frames=target;render();return;}
+    if(!animate || reduced.matches || !frames.length){frames=target;render();finishReturn();return;}
     const start=frames.map(f=>({...f}));
     const startTime=performance.now();
     const limit=motion.overshootLimit(start,target);
@@ -132,6 +140,7 @@
       if(time>=1)frames=target;
       render();
       if(time<1)animationId=requestAnimationFrame(tick);
+      else finishReturn();
     }
     animationId=requestAnimationFrame(tick);
   }
@@ -190,6 +199,8 @@
   }
 
   function select(i){
+    returningToStart=false;
+    classification.cancelTabReveal();
     if(mobile.matches && classification.isOpen)classification.close({restoreFocus:false});
     const same=selected===i;
     selected=i;choose(i);updateAccess();fitQuote();
@@ -253,6 +264,8 @@
 
   function reset(){
     const restoreFocus=document.activeElement===resetButton;
+    returningToStart=mobile.matches && selected>=0 && !reduced.matches;
+    classification.cancelTabReveal();
     selected=-1;++fitVersion;updateAccess();
     document.getElementById('announcement').textContent='';
     document.querySelector('meta[name="theme-color"]').content='#ffffff';
